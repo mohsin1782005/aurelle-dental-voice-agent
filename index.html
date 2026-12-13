@@ -157,7 +157,7 @@ a{color:inherit}
       <p class="lede">Private dentistry in Mayfair. Unhurried appointments, a preview of your result before we begin, and porcelain matched to the shade of your own teeth.</p>
       <div class="hero-cta">
         <a class="btn btn-solid magnetic" href="#visit">Book a consultation</a>
-        <button class="btn btn-ghost magnetic" type="button" id="heroVoice"><span class="mic"></span>Speak to our concierge</button>
+        <button class="btn btn-ghost magnetic" type="button" id="heroVoice"><span class="mic"></span>Talk to our receptionist</button>
       </div>
     </div>
     <div class="hero-art" id="heroArt">
@@ -529,10 +529,10 @@ section[id]{scroll-margin-top:4.5rem}
         <div data-d="0"><span>Sunday</span><span>Closed</span></div>
       </div>
       <div class="concierge" id="concierge">
-        <button class="orb" id="orb" type="button" aria-pressed="false" aria-describedby="orbNote" aria-label="Speak to the voice concierge"><span class="orb-core"></span><span class="orb-ring"></span><span class="orb-ring r2"></span><span class="orb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+        <button class="orb" id="orb" type="button" aria-pressed="false" aria-describedby="orbNote" aria-label="Speak to the voice receptionist"><span class="orb-core"></span><span class="orb-ring"></span><span class="orb-ring r2"></span><span class="orb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
         <div>
-          <h3>Speak to our concierge</h3>
-          <p>Ask about treatments, prices or the next free appointment, and the concierge books it for you.</p>
+          <h3>Talk to our receptionist</h3>
+          <p>Ask about treatments, prices or the next free appointment, and the receptionist books it for you.</p>
           <p class="orb-note" id="orbNote" aria-live="polite">Tap to talk. Try: "I would like to book a consultation." Demo clinic, no real appointment is made.</p>
         </div>
       </div>
@@ -851,12 +851,12 @@ section[id]{scroll-margin-top:4.5rem}
     orb.classList.toggle('live', live); orb.setAttribute('aria-pressed', String(live));
     orbNote.textContent = live ? 'Connected. Speak when you are ready. Tap again to end the call.'
       : st === 'error' ? 'The call could not start. Check microphone permission and try again.'
-      : 'Call ended. Tap to speak to the concierge again.';
+      : 'Call ended. Tap to talk to the receptionist again.';
   };
   orb.addEventListener('click', function(){
     if(orb.classList.contains('live') || orb.dataset.connecting){ window.AurelleVoice.stop(); delete orb.dataset.connecting; return; }
     orb.dataset.connecting = '1';
-    orbNote.textContent = 'Connecting to the concierge. Allow microphone access when asked.';
+    orbNote.textContent = 'Connecting to the receptionist. Allow microphone access when asked.';
     window.AurelleVoice.start().then(function(){ delete orb.dataset.connecting; });
   });
   $('#heroVoice').addEventListener('click', function(){
