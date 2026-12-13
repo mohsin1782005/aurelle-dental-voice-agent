@@ -196,11 +196,13 @@ a{color:inherit}
 
 <!-- ============ ROOMS (photo slots) ============ -->
 <style>
-.rooms{background:var(--pearl);padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3.5rem) 0}
-.rooms-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(.8rem,1.6vw,1.4rem);height:clamp(360px,42vw,560px)}
+.rooms{background:var(--pearl);padding:clamp(3rem,7vw,6rem) clamp(1.6rem,5vw,4rem) 0}
+.rooms-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(1.6rem,3vw,2.6rem);height:clamp(360px,42vw,560px)}
 .ph{position:relative;overflow:hidden;border-radius:4px;background:linear-gradient(145deg,var(--bottle-2),var(--bottle));isolation:isolate}
 .ph-mark{position:absolute;inset:0;margin:auto;width:26%;max-width:140px;height:auto;fill:rgba(201,181,140,.16);z-index:0}
 .ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:1;transform:translateY(var(--py,0px));scale:1.02;transition:scale 1.6s var(--ease)}
+.ph{outline:1.5px solid var(--bottle);outline-offset:10px;transition:outline-offset .7s var(--ease),outline-color .7s var(--ease)}
+.ph:hover{outline-offset:16px;outline-color:var(--champagne)}
 .ph:hover img{scale:1.07}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.4rem 1.4rem 1.2rem;color:var(--pearl);font:italic 400 1.3rem/1.2 var(--display);background:linear-gradient(transparent,rgba(11,30,27,.72));transform:translateY(100%);transition:transform .8s var(--ease)}
 .ph:hover figcaption,.ph:focus-within figcaption{transform:none}
