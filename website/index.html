@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://api.vapi.ai">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurelle Dental</title>
 <meta name="claude:search" content="Website for Aurelle Dental, a fictional private dental clinic in Mayfair, London. Visitors browse treatments, try an interactive tooth shade guide, meet the dentists, check opening hours and send a booking request. Deep bottle green and porcelain palette with Bodoni serif type, scroll motion and hover transitions. Also called a luxury dentist landing page.">
@@ -603,25 +605,41 @@ section[id]{scroll-margin-top:4.5rem}
   var BOOKING_WEBHOOK = 'https://hook.eu1.make.com/tsccv7i9jp4sqwv9egjsr22y3eikgv6a'; // Make.com webhook: saves to Google Sheets and emails a confirmation
   var VAPI_PUBLIC_KEY = 'aecc69b4-042a-4b1f-a679-61ede91ad93d';   // Vapi public (web) key: safe to expose, designed for browsers
   var VAPI_ASSISTANT_ID = 'c271e95e-eac7-418d-8fa2-e3bae1e4e80c'; // Aurelle Concierge assistant
-  var vapiInstance = null;
+  var vapiInstance = null, vapiLoading = null;
+  var VAPI_SDK = 'https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.1/+esm';
+  /* Load the SDK and build the client ahead of the click, so a call starts as soon as the button is pressed. */
+  function loadVapi(){
+    if(vapiLoading) return vapiLoading;
+    vapiLoading = import(VAPI_SDK).then(function(m){
+      var Vapi = m.default && m.default.default ? m.default.default : (m.default || m.Vapi);
+      vapiInstance = new Vapi(VAPI_PUBLIC_KEY);
+      vapiInstance.on('call-start', function(){ window.AurelleVoice.onState('live'); });
+      vapiInstance.on('call-end', function(){ window.AurelleVoice.onState('ended'); });
+      vapiInstance.on('error', function(){ window.AurelleVoice.onState('error'); });
+      return vapiInstance;
+    }).catch(function(e){ vapiLoading = null; throw e; });
+    return vapiLoading;
+  }
   window.AurelleVoice = {
     ready: true,
     onState: function(){},
+    preload: function(){ loadVapi().catch(function(){}); },
     start: function(){
       var self = this;
-      return import('https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.1/+esm').then(function(m){
-        var Vapi = m.default && m.default.default ? m.default.default : (m.default || m.Vapi);
-        if(!vapiInstance){
-          vapiInstance = new Vapi(VAPI_PUBLIC_KEY);
-          vapiInstance.on('call-start', function(){ self.onState('live'); });
-          vapiInstance.on('call-end', function(){ self.onState('ended'); });
-          vapiInstance.on('error', function(){ self.onState('error'); });
-        }
-        return vapiInstance.start(VAPI_ASSISTANT_ID, { maxDurationSeconds: 180 });
+      return loadVapi().then(function(v){
+        return v.start(VAPI_ASSISTANT_ID, { maxDurationSeconds: 180 });
       }).catch(function(){ self.onState('error'); });
     },
     stop: function(){ if(vapiInstance){ try{ vapiInstance.stop(); }catch(e){} } }
   };
+  // warm up shortly after the page settles, and again on the first sign of intent
+  window.addEventListener('load', function(){ setTimeout(function(){ window.AurelleVoice.preload(); }, 1200); });
+  ['pointerenter','touchstart','focus'].forEach(function(ev){
+    ['orb','heroVoice'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener(ev, function(){ window.AurelleVoice.preload(); }, {once:true, passive:true});
+    });
+  });
 
   /* ---------- Header: scrolled / hide on scroll down / progress / active link ---------- */
   var head = $('#head'), bar = $('#progressBar'), lastY = 0, ticking = false;

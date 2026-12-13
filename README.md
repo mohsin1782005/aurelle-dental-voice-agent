@@ -29,16 +29,18 @@ A 24/7 voice receptionist for a private dental clinic. Callers book by voice, th
 | Make.com | Automation: webhook, filter, save row, send email |
 | Google Sheets | Booking records |
 | Gmail | Confirmation email to the caller |
-| HTML, CSS, JavaScript | Clinic website with the voice button (Vapi Web SDK) |
+| HTML, CSS, JavaScript | Clinic website in `website/` with the voice button (Vapi Web SDK) |
 
 ## Repository
 
 ```
-index.html                              Clinic website with the voice button
-images/                                 Website photos
+website/                                Website source code
+  index.html                            Clinic website with the voice button
+  images/                               Website photos
 assets/portfolio-image.png              Project overview image
 case-study/Case-Study.pdf               2-page case study with flowcharts
 make/aurelle-booking-blueprint.json     Make.com scenario blueprint
+vercel.json                             Hosting config (serves the website folder)
 ```
 
 ## Import the Make.com scenario
