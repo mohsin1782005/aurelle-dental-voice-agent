@@ -600,7 +600,7 @@ section[id]{scroll-margin-top:4.5rem}
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   /* ---------- Integration points for the next build step ---------- */
-  var BOOKING_WEBHOOK = '';           // paste the n8n webhook URL here to send booking requests
+  var BOOKING_WEBHOOK = 'https://hook.eu1.make.com/tsccv7i9jp4sqwv9egjsr22y3eikgv6a'; // Make.com webhook: saves to Google Sheets and emails a confirmation
   window.AurelleVoice = window.AurelleVoice || {
     ready: false,                     // set true once Retell or Vapi is wired in
     start: function(){},              // Retell: get access token from n8n, then startCall. Vapi: vapi.start(assistantId)
