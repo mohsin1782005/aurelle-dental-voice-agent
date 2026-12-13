@@ -1,0 +1,159 @@
+{
+  "name": "Aurelle Booking",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "dlq": false,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Receive booking"
+        }
+      },
+      "parameters": {
+        "hook": null,
+        "maxResults": 1
+      }
+    },
+    {
+      "id": 2,
+      "filter": {
+        "name": "Email or phone present",
+        "conditions": [
+          [
+            {
+              "a": "{{1.email}}",
+              "b": "@",
+              "o": "text:contain"
+            }
+          ],
+          [
+            {
+              "a": "{{1.phone}}",
+              "b": "",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "scope": "roundtrip",
+        "variables": [
+          {
+            "name": "SPREADSHEET_ID",
+            "value": "YOUR_GOOGLE_SHEET_ID"
+          },
+          {
+            "name": "SHEET_NAME",
+            "value": "Sheet1"
+          },
+          {
+            "name": "CLINIC_NAME",
+            "value": "Aurelle Dental"
+          },
+          {
+            "name": "EMAIL_SUBJECT",
+            "value": "Your consultation request at Aurelle Dental"
+          }
+        ]
+      },
+      "module": "util:SetVariables",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Config"
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "mode": "map",
+        "values": {
+          "0": "{{formatDate(now; \"YYYY-MM-DD HH:mm\")}}",
+          "1": "{{1.name}}",
+          "2": "{{1.email}}",
+          "3": "{{1.phone}}",
+          "4": "{{1.treatment}}",
+          "5": "{{1.date}}",
+          "6": "{{1.time}}",
+          "7": "{{ifempty(1.source; \"Website\")}}"
+        },
+        "sheetId": "{{2.SHEET_NAME}}",
+        "spreadsheetId": "{{2.SPREADSHEET_ID}}",
+        "tableFirstRow": "A1:Z1",
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "RAW",
+        "insertUnformatted": false
+      },
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Save booking to sheet"
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": null
+      }
+    },
+    {
+      "id": 4,
+      "filter": {
+        "name": "Has email",
+        "conditions": [
+          [
+            {
+              "a": "{{1.email}}",
+              "b": "@",
+              "o": "text:contain"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "to": [
+          "{{1.email}}"
+        ],
+        "content": "<div style=\"font-family:Georgia,serif;max-width:560px;margin:auto;color:#0B1E1B;background:#F8FAF9;padding:32px;border:1px solid #0F2E2A;\"><h2 style=\"font-weight:400;color:#0F2E2A;\">Thank you, {{replace(replace(1.name; \"<\"; \"&lt;\"); \">\"; \"&gt;\")}}.</h2><p>We have received your request for <strong>{{replace(replace(1.treatment; \"<\"; \"&lt;\"); \">\"; \"&gt;\")}}</strong> on <strong>{{replace(replace(1.date; \"<\"; \"&lt;\"); \">\"; \"&gt;\")}}</strong> at <strong>{{replace(replace(1.time; \"<\"; \"&lt;\"); \">\"; \"&gt;\")}}</strong>.</p><p>A member of our reception team will confirm your appointment shortly.</p><p style=\"margin-top:24px;\">Warm regards,<br><strong>{{2.CLINIC_NAME}}</strong></p></div>",
+        "subject": "{{2.EMAIL_SUBJECT}}",
+        "bodyType": "rawHtml"
+      },
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Send confirmation email"
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": null
+      }
+    }
+  ]
+}
