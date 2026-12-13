@@ -54,7 +54,4 @@ vercel.json                             Hosting config (serves the website folde
 The sheet needs these columns in row 1: Received, Name, Email, Phone, Treatment, Preferred date, Preferred time, Source.
 
 ## Note
-
-Portfolio project. Clinic details and sample bookings are illustrative.
-
 Built by Muhammad Mohsin, AI Automation Engineer.
